@@ -1,0 +1,58 @@
+{
+  "name": "@basilbook/khqr",
+  "version": "0.1.0",
+  "description": "KHQR, Cambodia's payment QR: make one, read one back, its md5 for Bakong, its image, and ask Bakong whether it was paid. Runs in Node, browsers and React Native.",
+  "license": "MIT",
+  "author": "BasilBook",
+  "keywords": ["khqr", "bakong", "cambodia", "emvco", "qr", "payments", "nbc"],
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/esm/index.d.ts", "default": "./dist/esm/index.js" },
+      "require": { "types": "./dist/cjs/index.d.ts", "default": "./dist/cjs/index.js" }
+    },
+    "./image": {
+      "import": { "types": "./dist/esm/image.d.ts", "default": "./dist/esm/image.js" },
+      "require": { "types": "./dist/cjs/image.d.ts", "default": "./dist/cjs/image.js" }
+    },
+    "./bakong": {
+      "import": { "types": "./dist/esm/bakong.d.ts", "default": "./dist/esm/bakong.js" },
+      "require": { "types": "./dist/cjs/bakong.d.ts", "default": "./dist/cjs/bakong.js" }
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "image": ["./dist/cjs/image.d.ts"],
+      "bakong": ["./dist/cjs/bakong.d.ts"]
+    }
+  },
+  "files": ["dist", "README.md", "CHANGELOG.md", "LICENSE"],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node ../build-dual.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "node ../build-dual.mjs"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "@types/pngjs": "6.0.5",
+    "@types/qrcode": "1.5.6",
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.5"
+  }
+}
