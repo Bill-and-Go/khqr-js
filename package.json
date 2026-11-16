@@ -4,6 +4,9 @@
   "description": "KHQR, Cambodia's payment QR: make one, read one back, its md5 for Bakong, its image, and ask Bakong whether it was paid. Runs in Node, browsers and React Native.",
   "license": "MIT",
   "author": "BasilBook",
+  "repository": { "type": "git", "url": "git+https://github.com/basilbook/khqr-js.git" },
+  "bugs": { "url": "https://github.com/basilbook/khqr-js/issues" },
+  "homepage": "https://github.com/basilbook/khqr-js",
   "keywords": ["khqr", "bakong", "cambodia", "emvco", "qr", "payments", "nbc"],
   "sideEffects": false,
   "main": "./dist/cjs/index.js",
@@ -38,10 +41,10 @@
     "access": "public"
   },
   "scripts": {
-    "build": "node ../build-dual.mjs",
+    "build": "node build-dual.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "prepublishOnly": "node ../build-dual.mjs"
+    "prepublishOnly": "node build-dual.mjs"
   },
   "dependencies": {
     "qrcode": "^1.5.4"
