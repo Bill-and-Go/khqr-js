@@ -1,4 +1,4 @@
-# @basilbook/khqr
+# @bill-and-go/khqr
 
 KHQR, Cambodia's payment QR, for JavaScript and TypeScript: make the text a bank app scans, read one
 back with its checksum verified, the md5 Bakong knows it by, and an image of it. Ask NBC's Bakong
@@ -9,25 +9,25 @@ whether it was paid.
 - Money in **integer minor units** with a currency code: riel whole, dollars in cents.
 - ES modules and CommonJS, with types.
 
-Made by BasilBook for [Bill&Go](https://billandgo.app), MIT. The PHP twin is
-[`basilbook/khqr`](https://packagist.org/packages/basilbook/khqr) on Packagist, with **the same
+Made by bill&go for [BasilBook](https://billandgo.app), MIT. The PHP twin is
+[`bill-and-go/khqr`](https://packagist.org/packages/bill-and-go/khqr) on Packagist, with **the same
 calls**: `encodeKhqr` here is `Khqr::encode` there, and every call below is in both (see
 [the same calls in PHP](#the-same-calls-in-php)).
 
 ## Install
 
 ```sh
-npm install @basilbook/khqr
+npm install @bill-and-go/khqr
 ```
 
 `pnpm add` and `yarn add` work the same. Node 18 or later. The image library
 ([`qrcode`](https://www.npmjs.com/package/qrcode)) comes with the package, so images work out of
-the box; only `@basilbook/khqr/image` loads it, so the core stays free of it.
+the box; only `@bill-and-go/khqr/image` loads it, so the core stays free of it.
 
 ## Quick start
 
 ```ts
-import { encodeKhqr, decodeKhqr, khqrMd5 } from '@basilbook/khqr';
+import { encodeKhqr, decodeKhqr, khqrMd5 } from '@bill-and-go/khqr';
 
 const now = Date.now();
 const input = {
@@ -51,7 +51,7 @@ khqrMd5(qr); // what Bakong's check_transaction_by_md5 takes
 The text is the payment; the image is the text drawn as a QR code. Show either.
 
 ```ts
-import { khqrImage } from '@basilbook/khqr/image';
+import { khqrImage } from '@bill-and-go/khqr/image';
 
 const dataUrl = await khqrImage(qr); // PNG data URL, 512 px: <img src={dataUrl}>
 const svg = await khqrImage(qr, { type: 'svg', as: 'bytes' }); // an SVG file's bytes
@@ -64,8 +64,8 @@ React Native has neither, so draw SVG there (for example with `react-native-svg`
 ## Has it been paid? (Bakong)
 
 ```ts
-import { BakongClient } from '@basilbook/khqr/bakong';
-import { khqrMd5 } from '@basilbook/khqr';
+import { BakongClient } from '@bill-and-go/khqr/bakong';
+import { khqrMd5 } from '@bill-and-go/khqr';
 
 const bakong = new BakongClient({
   token: process.env.BAKONG_TOKEN!, // from api-bakong.nbc.gov.kh
@@ -146,7 +146,7 @@ null when none), `billNumber`, `mobileNumber`, `storeLabel`, `terminalLabel`, `p
 `khqrMd5` is pure JavaScript, the same as Node's `createHash('md5')` over the UTF-8 text. MD5 is for
 this lookup only; never for passwords or signatures.
 
-### `@basilbook/khqr/image`
+### `@bill-and-go/khqr/image`
 
 `khqrImage(source: string | KhqrInput, options?): Promise<string | Uint8Array>`. The image is
 always drawn from the text, so it scans as exactly that text.
@@ -161,7 +161,7 @@ always drawn from the text, so it scans as exactly that text.
 
 An empty text, an option out of range, or a text too long for a QR code throws `KhqrImageError`.
 
-### `@basilbook/khqr/bakong`
+### `@bill-and-go/khqr/bakong`
 
 | `BakongConfig` | |
 |---|---|
@@ -187,7 +187,7 @@ An empty text, an option out of range, or a text too long for a QR code throws `
 
 ## The same calls in PHP
 
-`composer require basilbook/khqr` gives the same calls, the same results and the same errors, checked
+`composer require bill-and-go/khqr` gives the same calls, the same results and the same errors, checked
 by tests that run this package's own answers (`tests/fixtures/ts-vectors.json`). What differs is
 only each language's own way:
 
@@ -206,14 +206,14 @@ production one unless you give `baseUrl`.
 
 ## Contributing and tests
 
-The package lives in BasilBook's Bill&Go repository at `packages/khqr`; its PHP twin at
+The package lives in BasilBook's BasilBook repository at `packages/khqr`; its PHP twin at
 `packages/php/khqr`. A change to one is made to both: build, then run `node packages/php-vectors.mjs`
 to write the PHP tests' vectors from this package, and run both test suites.
 
 ```sh
-pnpm --filter @basilbook/khqr build
-pnpm --filter @basilbook/khqr test
-pnpm --filter @basilbook/khqr typecheck
+pnpm --filter @bill-and-go/khqr build
+pnpm --filter @bill-and-go/khqr test
+pnpm --filter @bill-and-go/khqr typecheck
 ```
 
 Report a security issue privately through GitHub's *Report a vulnerability* on the repository, not

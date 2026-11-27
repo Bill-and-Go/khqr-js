@@ -4,7 +4,7 @@ import { KhqrImageError } from './errors.js';
 import { utf8 } from './md5.js';
 
 /**
- * @basilbook/khqr/image (#1687): a KHQR drawn as a picture, from its text (or from what makes the
+ * @bill-and-go/khqr/image (#1687): a KHQR drawn as a picture, from its text (or from what makes the
  * text). Drawn with `qrcode`, a dependency of this package installed with it; only this subpath loads
  * it, so the core stays free of it. The PHP twin is `Khqr::image` (drawn with chillerlan/php-qrcode),
  * with the same options and defaults.

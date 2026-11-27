@@ -1,7 +1,7 @@
 import { khqrDecimals, khqrTakes } from './money.js';
 
 /**
- * @basilbook/khqr/bakong (#1687): NBC's Bakong Open API, asked whether a KHQR was paid. You make the
+ * @bill-and-go/khqr/bakong (#1687): NBC's Bakong Open API, asked whether a KHQR was paid. You make the
  * KHQR yourself (`encodeKhqr`); Bakong knows it by the md5 of its text (`khqrMd5`). Only `fetch`:
  * it runs wherever `fetch` does. Asking never throws: a dropped connection or a refusal is
  * "pending", and the caller asks again.
